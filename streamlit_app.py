@@ -14,12 +14,8 @@ from io import BytesIO # i dont know what i am but everything breaks without me.
 try:
     from pillow_heif import register_heif_opener
     register_heif_opener()
-except ImportError:
-    pass
-try:
-    import pillow_avif  # noqa: F401
-except ImportError:
-    pass
+except Exception as e:
+    st.warning(f"HEIC support unavailable: {e}")
 
 # custom title/icon
 try:
