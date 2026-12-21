@@ -35,7 +35,7 @@ if uploaded_file is not None:
     try:
         with st.spinner("Loading image..."): 
             # convert uploaded file to OpenCV img
-            file_bytes = np.asarray(bytearray(uploaded_file.read()), dtype=np.uint8)
+            file_bytes = np.frombuffer(uploaded_file.getvalue(), dtype=np.uint8)
             img = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
             if img is None:
                 raise ValueError("Failed to decode image.") # 
